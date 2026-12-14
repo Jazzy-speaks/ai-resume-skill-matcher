@@ -1,0 +1,86 @@
+/* Simple, light styling - no external fonts or CDN, works offline. */
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f8;
+  color: #1f2933;
+  margin: 0;
+  padding: 24px 16px 48px;
+}
+
+.container { max-width: 1000px; margin: 0 auto; }
+
+h1 { margin-bottom: 6px; }
+.subtitle { color: #52606d; line-height: 1.5; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.grid .card { margin-bottom: 0; }
+
+textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid #bcccdc;
+  border-radius: 8px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.file-label { display: block; margin-top: 10px; color: #52606d; font-size: 14px; }
+
+button {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #1d4ed8; }
+
+.alert {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.results { margin-top: 32px; }
+
+.score-bar {
+  background: #e5e7eb;
+  border-radius: 999px;
+  height: 18px;
+  overflow: hidden;
+}
+.score-fill { background: #2563eb; height: 100%; }
+.score-list { line-height: 1.7; }
+
+.chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin: 2px;
+  font-size: 13px;
+}
+.chip.matched { background: #dcfce7; color: #166534; }
+.chip.missing { background: #fee2e2; color: #991b1b; }
+
+.note { color: #52606d; font-size: 14px; }

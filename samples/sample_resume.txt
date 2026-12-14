@@ -1,0 +1,23 @@
+SAMPLE DATA - fictional resume created only to demo this project.
+It is not a real person's resume.
+
+Alex Sample
+Computer Science student interested in AI and web development.
+
+Skills
+Python, JavaScript, HTML, CSS, SQL
+React, Flask, REST API
+Machine Learning, scikit-learn, pandas, numpy, TF-IDF
+Git, GitHub, VS Code, Postman
+Communication, teamwork, problem solving
+
+Projects
+- Built a Flask web application with a REST API and a React frontend.
+- Trained a scikit-learn classification model on a labelled dataset and
+  evaluated it with model evaluation metrics.
+- Created a data analysis notebook using pandas, numpy and matplotlib
+  for data visualization.
+
+Education
+BS Computer Science (in progress). Relevant courses: data science,
+database design, natural language processing.

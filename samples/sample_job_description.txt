@@ -1,0 +1,20 @@
+SAMPLE DATA - fictional job description created only to demo this project.
+It is not a real job posting.
+
+Junior AI / Full-Stack Developer (Sample Role)
+
+We are looking for a developer who can build web applications and apply
+machine learning to real product features.
+
+Required skills:
+- Python and JavaScript, with React on the frontend
+- Flask or FastAPI for building a REST API
+- Machine learning with scikit-learn; natural language processing
+  experience is a plus
+- SQL with PostgreSQL, and database design basics
+- pandas and numpy for data analysis
+- Git and GitHub for version control; Docker is a plus
+- Unit testing with pytest
+- Strong communication, teamwork and problem solving
+
+Nice to have: TypeScript, TensorFlow, AWS, CI/CD, agile experience.

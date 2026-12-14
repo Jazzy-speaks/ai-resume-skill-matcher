@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Resume Skill Matcher</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>AI Resume Skill Matcher</h1>
+      <p class="subtitle">
+        Paste or upload a resume and a job description. The tool extracts
+        skills, measures TF-IDF cosine similarity, and shows the keyword gap.
+        Everything runs locally &mdash; no API key, nothing is uploaded anywhere.
+      </p>
+      <p><a href="{{ url_for('sample') }}">Load the sample resume + job description</a></p>
+    </header>
+
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('analyze_route') }}" enctype="multipart/form-data">
+      <section class="grid">
+        <div class="card">
+          <label for="resume_text"><strong>Resume</strong></label>
+          <textarea id="resume_text" name="resume_text" rows="14"
+            placeholder="Paste resume text here...">{{ resume_text }}</textarea>
+          <label class="file-label">or upload (.txt / .md / .pdf)
+            <input type="file" name="resume_file" accept=".txt,.md,.pdf">
+          </label>
+        </div>
+        <div class="card">
+          <label for="job_text"><strong>Job description</strong></label>
+          <textarea id="job_text" name="job_text" rows="14"
+            placeholder="Paste job description here...">{{ job_text }}</textarea>
+          <label class="file-label">or upload (.txt / .md / .pdf)
+            <input type="file" name="job_file" accept=".txt,.md,.pdf">
+          </label>
+        </div>
+      </section>
+      <button type="submit">Analyze match</button>
+    </form>
+
+    {% if result %}
+    <section class="results">
+      <h2>Result: {{ result.overall_score }}% &mdash; {{ result.rating }}</h2>
+      <div class="score-bar">
+        <div class="score-fill" style="width: {{ result.overall_score }}%"></div>
+      </div>
+      <ul class="score-list">
+        <li><strong>Skill coverage:</strong> {{ result.skill_coverage }}%
+          ({{ result.matched_skills|length }} of {{ result.job_skill_count }} job skills found)</li>
+        <li><strong>TF-IDF similarity:</strong> {{ result.tfidf_similarity }}%</li>
+        <li><strong>Skills detected in resume:</strong> {{ result.resume_skill_count }}</li>
+      </ul>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Matched skills ({{ result.matched_skills|length }})</h3>
+          {% for category, skills in result.matched_by_category.items() %}
+            <p><strong>{{ category }}:</strong>
+              {% for skill in skills %}<span class="chip matched">{{ skill }}</span>{% endfor %}
+            </p>
+          {% else %}
+            <p>(none)</p>
+          {% endfor %}
+        </div>
+        <div class="card">
+          <h3>Missing skills ({{ result.missing_skills|length }})</h3>
+          {% for category, skills in result.missing_by_category.items() %}
+            <p><strong>{{ category }}:</strong>
+              {% for skill in skills %}<span class="chip missing">{{ skill }}</span>{% endfor %}
+            </p>
+          {% else %}
+            <p>(none)</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Keyword gap report</h3>
+        <p><strong>Top job keywords present in resume:</strong>
+          {{ result.keywords_present|join(', ') if result.keywords_present else '(none)' }}</p>
+        <p><strong>Top job keywords missing from resume:</strong>
+          {{ result.keywords_missing|join(', ') if result.keywords_missing else '(none)' }}</p>
+        <p><strong>Extra resume skills (not asked for):</strong>
+          {{ result.extra_skills|join(', ') if result.extra_skills else '(none)' }}</p>
+      </div>
+
+      <div class="card">
+        <h3>Suggestions</h3>
+        <ul>
+          {% for suggestion in result.suggestions %}
+            <li>{{ suggestion }}</li>
+          {% endfor %}
+        </ul>
+        <p class="note">This score is a text-similarity heuristic for
+          self-review, not a hiring decision.</p>
+      </div>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
